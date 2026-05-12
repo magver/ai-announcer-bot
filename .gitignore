@@ -1,0 +1,84 @@
+```
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+**/dist/
+**/build/
+
+# Development artifacts
+.angular/
+**/.angular/
+
+# Logs
+*.log
+**/*.log
+
+# Environment variables
+.env
+.env.local
+.env.*
+**/.env
+**/.env.local
+**/.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage reports
+coverage/
+**/coverage/
+*.coverage
+
+# Temporary files
+*.tmp
+**/*.tmp
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+**/*.pyc
+
+# Dart/Flutter specific
+.dart_tool/
+**/.dart_tool/
+.packages
+**/.packages
+.pub-cache/
+**/.pub-cache/
+build/
+**/build/
+flutter/
+**/flutter/
+
+# Android
+android/.gradle/
+android/build/
+**/android/build/
+**/android/.gradle/
+
+# iOS
+ios/Pods/
+ios/build/
+**/ios/Pods/
+**/ios/build/
+
+# Temporary files for Dart
+.dart_tool/
+**/.dart_tool/
+
+# Generated files
+generated/
+**/generated/
+```
