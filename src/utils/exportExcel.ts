@@ -1,5 +1,4 @@
 import * as XLSX from "xlsx";
-import { saveAs } from "file-saver";
 import { Template } from "../data/templates";
 
 export function exportToExcel(templates: Template[]) {
@@ -10,13 +9,13 @@ export function exportToExcel(templates: Template[]) {
 
   const allRows = universalAll.map((t) => ({
     "ID": t.id,
-    "Тип": t.category === "passenger" ? "🧑 Пассажиры" : "🚗 Водители",
+    "Тип": t.category === "passenger" ? "Пассажиры" : "Водители",
     "Раздел": t.section,
     "Тема": t.topic,
     "Вопрос / Ситуация": t.question,
     "Шаблон ответа": t.template,
     "Примечание по адаптации": t.universalNote || "",
-    "Приоритет": t.priority || "—",
+    "Приоритет": t.priority || "-",
   }));
 
   const wsAll = XLSX.utils.json_to_sheet(allRows);
@@ -91,7 +90,7 @@ export function exportToExcel(templates: Template[]) {
   const summaryRows = Object.entries(sections).map(([, items]) => {
     const first = items[0];
     return {
-      "Тип": first.category === "passenger" ? "🧑 Пассажиры" : "🚗 Водители",
+      "Тип": first.category === "passenger" ? "Пассажиры" : "Водители",
       "Раздел": first.section,
       "Кол-во шаблонов": items.length,
       "Темы": [...new Set(items.map((i) => i.topic))].join(", "),
@@ -107,10 +106,29 @@ export function exportToExcel(templates: Template[]) {
   ];
   XLSX.utils.book_append_sheet(workbook, wsSummary, "Сводная по разделам");
 
-  // =========== СОХРАНЕНИЕ ===========
+  // =========== СОХРАНЕНИЕ ФАЙЛА ===========
+  const fileName = "WBTaxi_Универсальные_Шаблоны.xlsx";
+  
+  // Генерируем Excel файл как бинарные данные
   const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
+  
+  // Создаем Blob из бинарных данных
   const blob = new Blob([excelBuffer], {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
-  saveAs(blob, "WBTaxi_Универсальные_Шаблоны.xlsx");
+  
+  // Создаем URL для скачивания
+  const url = URL.createObjectURL(blob);
+  
+  // Создаем временную ссылку для скачивания
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  
+  // Очищаем за собой
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
