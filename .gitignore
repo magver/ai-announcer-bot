@@ -1,0 +1,50 @@
+```
+# Excel and generated files
+*.xlsx
+*.xls
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Environment files
+.env
+.env.local
+*.env.*
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencies
+venv/
+.venv/
+.env/
+node_modules/
+
+# Build artifacts
+dist/
+build/
+target/
+*.out
+*.exe
+*.dll
+*.so
+*.a
+
+# OS generated files
+.DS_Store
+Thumbs.db
+```
